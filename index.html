@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marine Webstudio | Premium Digital Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #050a14;
+            --navy-deep: #001226;
+            --electric-blue: #00d4ff;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --modal-glass: rgba(10, 20, 40, 0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top right, #001f3f, var(--bg-dark) 70%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .container { width: 100%; max-width: 420px; text-align: center; animation: fadeIn 1s ease-out; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-img {
+            width: 100px; height: 100px; border-radius: 50%;
+            padding: 3px; background: linear-gradient(45deg, var(--electric-blue), transparent);
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.2); margin-bottom: 20px;
+        }
+
+        h1 { 
+            font-size: 1.7rem; letter-spacing: -1px; font-weight: 700;
+            background: linear-gradient(to right, #fff, #88d9ff);
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle { font-size: 0.75rem; color: #8fa3b0; margin-top: 8px; text-transform: uppercase; letter-spacing: 2px; }
+
+        .links-area { margin-top: 35px; }
+
+        .link-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 18px 22px; margin-bottom: 14px; border-radius: 20px;
+            cursor: pointer; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .link-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(0, 212, 255, 0.5);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .link-card i.main-icon { font-size: 1.2rem; color: var(--electric-blue); text-shadow: 0 0 10px rgba(0, 212, 255, 0.5); }
+        .link-card span { font-weight: 500; font-size: 1rem; flex-grow: 1; text-align: left; margin-left: 15px; color: #f0f0f0; }
+
+        /* Modal Clean & Tech */
+        .modal {
+            display: none; position: fixed; z-index: 1000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background: rgba(0, 5, 15, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            justify-content: center; align-items: center; padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--modal-glass);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            width: 100%; max-width: 370px; padding: 30px; border-radius: 32px;
+            text-align: center; position: relative;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content img {
+            width: 100%; height: 190px; object-fit: cover;
+            border-radius: 18px; margin-bottom: 25px;
+            /* Sombras Azuis em vez de contorno */
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.15), 0 0 15px rgba(0, 212, 255, 0.1);
+        }
+
+        .modal-content h2 { color: #fff; margin-bottom: 12px; font-size: 1.5rem; font-weight: 700; }
+        .modal-content p { color: #a0aec0; font-size: 0.9rem; margin-bottom: 30px; line-height: 1.6; }
+
+        .btn-cta {
+            background: linear-gradient(135deg, var(--electric-blue), #00a3ff);
+            color: #001226;
+            padding: 18px; text-decoration: none; border-radius: 16px;
+            display: block; font-weight: 700; text-transform: uppercase; 
+            letter-spacing: 1px; font-size: 0.85rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .btn-cta:hover { transform: scale(1.02); box-shadow: 0 12px 25px rgba(0, 212, 255, 0.4); }
+
+        .close-modal { 
+            position: absolute; top: 18px; right: 22px; color: #8fa3b0; 
+            font-size: 22px; cursor: pointer; transition: 0.3s;
+        }
+        .close-modal:hover { color: #fff; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="img/Logo.png" alt="Marine Webstudio" class="profile-img">
+        <h1>Marine Webstudio</h1>
+        <p class="subtitle">Design Digital de Luxo</p>
+
+        <div class="links-area">
+            <div class="link-card" onclick="openModal('biolink')">
+                <i class="fas fa-link main-icon"></i>
+                <span>Biolink Premium</span>
+                <i class="fas fa-chevron-right" style="opacity: 0.2; font-size: 0.8rem;"></i>
+            </div>
+
+            <div class="link-card" onclick="openModal('landing')">
+                <i class="fas fa-rocket main-icon"></i>
+                <span>Landing Pages</span>
+                <i class="fas fa-chevron-right" style="opacity: 0.2; font-size: 0.8rem;"></i>
+            </div>
+
+            <div class="link-card" onclick="openModal('catalogo')">
+                <i class="fas fa-layer-group main-icon"></i>
+                <span>Catálogos Digitais</span>
+                <i class="fas fa-chevron-right" style="opacity: 0.2; font-size: 0.8rem;"></i>
+            </div>
+        </div>
+    </div>
+
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()"><i class="fas fa-times"></i></span>
+            <img id="modalImg" src="" alt="Preview do Serviço">
+            <h2 id="modalTitle"></h2>
+            <p id="modalDesc"></p>
+            <a id="whatsappBtn" href="#" class="btn-cta" target="_blank">Solicitar Orçamento</a>
+        </div>
+    </div>
+
+    <script>
+        const services = {
+            'biolink': {
+                title: 'Biolink Premium',
+                desc: 'A primeira impressão é a que fica. Criamos centrais de links exclusivas que refletem a autoridade da sua marca.',
+                img: 'img/Biolink.PNG',
+                msg: 'Bom dia! Gostaria de um orçamento para um Biolink Premium.'
+            },
+            'landing': {
+                title: 'Landing Pages',
+                desc: 'Interfaces focadas em conversão. Transformamos visitantes em clientes através de design estratégico.',
+                img: 'img/landingpage.PNG',
+                msg: 'Bom dia! Gostaria de um orçamento para uma Landing Page de alta performance.'
+            },
+            'catalogo': {
+                title: 'Catálogo Digital',
+                desc: 'Inovação para o seu negócio. Um sistema interativo onde seus clientes visualizam e agendam serviços em segundos.',
+                img: 'img/dashboard.PNG',
+                msg: 'Bom dia! Gostaria de um orçamento para um Catálogo Digital interativo.'
+            }
+        };
+
+        const phoneNumber = "5571985480240"; 
+
+        function openModal(serviceKey) {
+            const service = services[serviceKey];
+            document.getElementById('modalTitle').innerText = service.title;
+            document.getElementById('modalDesc').innerText = service.desc;
+            document.getElementById('modalImg').src = service.img;
+            
+            const encodedMsg = encodeURIComponent(service.msg);
+            document.getElementById('whatsappBtn').href = `https://wa.me/${phoneNumber}?text=${encodedMsg}`;
+            
+            document.getElementById('serviceModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('serviceModal').style.display = 'none';
+        }
+
+        window.onclick = function(e) { if (e.target == document.getElementById('serviceModal')) closeModal(); }
+    </script>
+</body>
+</html>
